@@ -42,17 +42,17 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         .lgui = ONESHOT_UP_UNQUEUED,
         .lsft = ONESHOT_UP_UNQUEUED,
     };
-    oneshot_mod_pre(&osm_state.lalt, KC_LALT, OS_LALT, keycode, record);
-    oneshot_mod_pre(&osm_state.lctl, KC_LCTL, OS_LCTL, keycode, record);
-    oneshot_mod_pre(&osm_state.lgui, KC_LGUI, OS_LGUI, keycode, record);
-    oneshot_mod_pre(&osm_state.lsft, KC_LSFT, OS_LSFT, keycode, record);
+    oneshot_mod_pre(&osm_state.lalt, KC_LALT, NS_LALT, keycode, record);
+    oneshot_mod_pre(&osm_state.lctl, KC_LCTL, NS_LCTL, keycode, record);
+    oneshot_mod_pre(&osm_state.lgui, KC_LGUI, NS_LGUI, keycode, record);
+    oneshot_mod_pre(&osm_state.lsft, KC_LSFT, NS_LSFT, keycode, record);
 
     const bool result = process_record_user_keymap(keycode, record);
 
-    oneshot_mod_post(&osm_state.lalt, KC_LALT, OS_LALT, keycode, record);
-    oneshot_mod_post(&osm_state.lctl, KC_LCTL, OS_LCTL, keycode, record);
-    oneshot_mod_post(&osm_state.lgui, KC_LGUI, OS_LGUI, keycode, record);
-    oneshot_mod_post(&osm_state.lsft, KC_LSFT, OS_LSFT, keycode, record);
+    oneshot_mod_post(&osm_state.lalt, KC_LALT, NS_LALT, keycode, record);
+    oneshot_mod_post(&osm_state.lctl, KC_LCTL, NS_LCTL, keycode, record);
+    oneshot_mod_post(&osm_state.lgui, KC_LGUI, NS_LGUI, keycode, record);
+    oneshot_mod_post(&osm_state.lsft, KC_LSFT, NS_LSFT, keycode, record);
 
     return result;
 }
@@ -88,24 +88,32 @@ __attribute__((weak)) void keyboard_post_init_user_keymap(void) {}
 void rgb_matrix_update_pwm_buffers(void);
 #endif  // RGB_MATRIX_ENABLE
 
-void shutdown_user(void) {
+/**
+ * @brief Callback for software shutdown
+ *
+ */
+__attribute__((weak)) bool shutdown_user_keymap(bool jump_to_bootloader) {
+    return true;
+}
+
+bool shutdown_user(bool jump_to_bootloader) {
+  if(!shutdown_user_keymap(jump_to_bootloader)) {
+      return false;
+  }
 #ifdef RGB_MATRIX_ENABLE
-  //rgb_matrix_set_color_all(RGB_RED);
   rgb_matrix_set_color_all(rgb_matrix_get_val(), 0x00, 0x00);
   rgb_matrix_update_pwm_buffers();
 #endif  // RGB_MATRIX_ENABLE
 #ifdef OLED_ENABLE
   oled_off();
 #endif  // OLED_ENABLE
-  shutdown_user_keymap();
+    return true;
 }
-
-__attribute__((weak)) void shutdown_user_keymap(void) {}
 
 bool remember_last_key_user(uint16_t keycode, keyrecord_t* record,
                             uint8_t* remembered_mods) {
     switch (keycode) {
-        case OS_LALT ... OS_LSFT:
+        case NS_LALT ... NS_LSFT:
             return false;  // Ignore backspace.
     }
 

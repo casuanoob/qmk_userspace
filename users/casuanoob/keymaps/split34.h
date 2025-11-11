@@ -294,7 +294,7 @@ enum layers_keymap {
 // clang-format off
 #define NAV_split_3x5_2                                                                       \
     SPECIAL, RCS_TAB,  KC_TAB, CTL_TAB, ___x___, KC_PGUP, KC_HOME,   KC_UP,  KC_END,  KC_DEL, \
-    OS_LGUI, OS_LALT, OS_LCTL, OS_LSFT,   KC_F2, KC_PGDN, KC_LEFT, KC_DOWN, KC_RGHT,  KC_ENT, \
+    NS_LGUI, NS_LALT, NS_LCTL, NS_LSFT,   KC_F2, KC_PGDN, KC_LEFT, KC_DOWN, KC_RGHT,  KC_ENT, \
     WS_PREV,  SC_CUT, SC_COPY, SC_PSTE, WS_NEXT, ___x___, KC_BSPC, ___x___, ___x___, ___x___, \
                                ___________NAV_THUMBS___________
 // clang-format on
@@ -305,7 +305,7 @@ enum layers_keymap {
 // clang-format off
 #define SYM_split_3x5_2                                                                       \
      KC_ESC, KC_PERC, KC_QUES, KC_COLN,   KC_AT, KC_CIRC, KC_SCLN, KC_LPRN, KC_RPRN, SPECIAL, \
-    KC_EXLM, KC_PLUS, KC_MINS,  KC_EQL, KC_HASH, KC_UNDS, OS_LSFT, OS_LCTL, OS_LALT, OS_LGUI, \
+    KC_EXLM, KC_PLUS, KC_MINS,  KC_EQL, KC_HASH, KC_UNDS, NS_LSFT, NS_LCTL, NS_LALT, NS_LGUI, \
     KC_TILD,  KC_DLR, KC_ASTR, KC_SLSH, KC_AMPR, KC_PIPE, KC_BSLS, KC_LCBR, KC_RCBR,  KC_GRV, \
                                ___________SYM_THUMBS___________
 // clang-format on
@@ -318,14 +318,14 @@ enum layers_keymap {
 // clang-format off
 #ifdef NUM_LAYER_NUMROW
 #define NUMBER_split_3x5_2                                                                    \
-    OS_LGUI, OS_LALT, OS_LCTL, OS_LSFT, ___x___, ___x___, OS_LSFT, OS_LCTL, OS_LALT, OS_LGUI, \
+    NS_LGUI, NS_LALT, NS_LCTL, NS_LSFT, ___x___, ___x___, NS_LSFT, NS_LCTL, NS_LALT, NS_LGUI, \
        KC_4,    KC_3,    KC_2,    KC_1, ___x___, KC_BSPC,    KC_0,    KC_6,    KC_7,    KC_8, \
         FUN, KC_COMM,  KC_DOT,    KC_5, KC_LABK, KC_RABK,    KC_9, KC_LBRC, KC_RBRC,     FUN, \
                                _______, _______, _______, _______
 #else
 #define NUMBER_split_3x5_2                                                                    \
     KC_SLSH,    KC_7,    KC_8,    KC_9, KC_ASTR, ___x___,  KC_EQL, KC_LABK, KC_RABK, ___x___, \
-    KC_MINS,    KC_4,    KC_5,    KC_6, KC_PLUS, ___x___, OS_LSFT, OS_LCTL, OS_LALT, OS_LGUI, \
+    KC_MINS,    KC_4,    KC_5,    KC_6, KC_PLUS, ___x___, NS_LSFT, NS_LCTL, NS_LALT, NS_LGUI, \
      KC_DOT,    KC_1,    KC_2,    KC_3, KC_COMM, ___x___,    KC_0, KC_LBRC, KC_RBRC,     FUN, \
                                _______, _______, _______, _______
 #endif
@@ -349,7 +349,7 @@ enum layers_keymap {
 // clang-format off
 #define FUN_split_3x5_2                                                                       \
      KC_F12,   KC_F7,   KC_F8,   KC_F9, KC_CAPS,  KC_NUM,  KC_INS, KC_PSCR, KC_SCRL, KC_PAUS, \
-     KC_F11,   KC_F4,   KC_F5,   KC_F6,  KC_APP, ___x___, OS_LSFT, OS_LCTL, OS_LALT, OS_LGUI, \
+     KC_F11,   KC_F4,   KC_F5,   KC_F6,  KC_APP, ___x___, NS_LSFT, NS_LCTL, NS_LALT, NS_LGUI, \
      KC_F10,   KC_F1,   KC_F2,   KC_F3, ___x___, ___x___, ___x___, ___x___, ___x___,     FUN, \
                                _______, _______, _______, _______
 // clang-format on
@@ -360,8 +360,8 @@ enum layers_keymap {
 // clang-format off
 #define SPEC_split_3x5_2                                                                      \
     SPECIAL,  CLMKdh,   NERPS,     APTm, nAPTmak, nAPTmak,    APT3,     CAN, CLMKdh, SPECIAL, \
-      NK_ON,  NRSTex,    GAME,  RGB_MOD,  EE_CLR,  EE_CLR, RGB_MOD,    GAME, NRSTex,   NK_ON, \
-     NK_OFF,   ADEPT, RGB_TOG,  DB_TOGG, QK_BOOT, QK_BOOT, DB_TOGG, RGB_TOG,  ADEPT,  NK_OFF, \
+      NK_ON,  NRSTex,    GAME,  RM_NEXT,  EE_CLR,  EE_CLR, RM_NEXT,    GAME, NRSTex,   NK_ON, \
+     NK_OFF,   ADEPT, RM_TOGG,  DB_TOGG, QK_BOOT, QK_BOOT, DB_TOGG, RM_TOGG,  ADEPT,  NK_OFF, \
                                _______, _______, _______, _______
 // clang-format on
 
@@ -372,7 +372,7 @@ enum layers_keymap {
 #define MOUSE_split_3x5_2                                                                     \
     _______, _______, _______, S_D_MOD, DPI_MOD, DPI_MOD, S_D_MOD, _______, _______, _______, \
     _______, SNIPING, _______, _______, _______, _______, _______, _______, SNIPING, _______, \
-    _______, KC_BTN2, KC_BTN1, KC_BTN3, DRGSCRL, DRG_TOG, KC_BTN3, KC_BTN1, KC_BTN2, _______, \
+    _______, MS_BTN2, MS_BTN1, MS_BTN3, DRGSCRL, DRG_TOG, MS_BTN3, MS_BTN1, MS_BTN2, _______, \
                                _______, _______, _______, _______
 // clang-format on
 

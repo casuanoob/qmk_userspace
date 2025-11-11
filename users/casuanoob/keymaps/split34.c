@@ -35,10 +35,10 @@ bool is_oneshot_mod_ignore_key(uint16_t keycode) {
   switch (keycode) {
     case NAV:
     case SYM:
-    case OS_LALT:
-    case OS_LCTL:
-    case OS_LGUI:
-    case OS_LSFT:
+    case NS_LALT:
+    case NS_LCTL:
+    case NS_LGUI:
+    case NS_LSFT:
       return true;
     default:
       return false;

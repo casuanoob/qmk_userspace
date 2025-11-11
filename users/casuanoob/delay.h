@@ -31,10 +31,10 @@
  */
 enum keycodes_user {
   // Oneshot mods.
-  OS_LALT = QK_USER,
-  OS_LCTL,
-  OS_LGUI,
-  OS_LSFT,
+  NS_LALT = QK_USER,
+  NS_LCTL,
+  NS_LGUI,
+  NS_LSFT,
   SAFE_RANGE_KEYMAP,
 };
 
@@ -73,4 +73,4 @@ void matrix_scan_user_keymap(void);
 layer_state_t layer_state_set_user_keymap(layer_state_t state);
 void keyboard_post_init_user_keymap(void);
 //void oneshot_locked_mods_changed_user_keymap(uint8_t mods);
-void shutdown_user_keymap(void);
+bool shutdown_user_keymap(bool jump_to_bootloader);

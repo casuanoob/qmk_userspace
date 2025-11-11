@@ -70,14 +70,14 @@
     #define ENCODERS_PAD_A { A6 }
     #define ENCODERS_PAD_B { A7 }
     //Encoders right define is required to prevent the trackball SPI pins from being overridden
-    #define ENCODERS_PAD_A_RIGHT {  }
-    #define ENCODERS_PAD_B_RIGHT {  }
+    #define ENCODERS_PAD_A_RIGHT { NO_PIN }
+    #define ENCODERS_PAD_B_RIGHT { NO_PIN }
 #endif // KEYBOARD_bastardkb_charybdis_3x5_blackpill
 
 /* This is specific to Casuanoob's WIP Splinky v2 charybdis 3x5 falcon encoder build.
 * \
 */
-#if defined(KEYBOARD_bastardkb_charybdis_3x5_v2_splinky_2)
+#if defined(KEYBOARD_bastardkb_charybdis_3x5_splinky_2)
     // To use the handedness pin, resistors need to be installed on the adapter PCB.
     // If so, uncomment the following code, and undefine MASTER_RIGHT above.
     #undef MASTER_RIGHT
@@ -106,8 +106,8 @@
     #define ENCODERS_PAD_A { GP18 }
     #define ENCODERS_PAD_B { GP19 }
     #define ENCODER_RESOLUTION 2
-    #define ENCODERS_PAD_A_RIGHT {  }
-    #define ENCODERS_PAD_B_RIGHT {  }
+    #define ENCODERS_PAD_A_RIGHT { NO_PIN }
+    #define ENCODERS_PAD_B_RIGHT { NO_PIN }
     #define ENCODER_RESOLUTIONS_RIGHT {  }
 
     // Uncomment if R1 and R2 are flipped.  (ie. if "clockwise" is actually
@@ -122,7 +122,7 @@
         #define DIP_SWITCH_PINS_RIGHT \
             { NO_PIN }
     #endif // DIP_SWITCH_ENABLE
-#endif // KEYBOARD_bastardkb_charybdis_3x5_v2_splinky_2
+#endif // KEYBOARD_bastardkb_charybdis_3x5_splinky_2
 
 /* This is specific to Casuanoob's WIP Splinky v3 charybdis 3x5 falcon encoder build.
 * \
@@ -157,8 +157,8 @@
     #define ENCODERS_PAD_A { GP22 }
     #define ENCODERS_PAD_B { GP23 }
     #define ENCODER_RESOLUTION 2
-    #define ENCODERS_PAD_A_RIGHT {  }
-    #define ENCODERS_PAD_B_RIGHT {  }
+    #define ENCODERS_PAD_A_RIGHT { NO_PIN }
+    #define ENCODERS_PAD_B_RIGHT { NO_PIN }
     #define ENCODER_RESOLUTIONS_RIGHT {  }
 
     // Uncomment if R1 and R2 are flipped.  (ie. if "clockwise" is actually
