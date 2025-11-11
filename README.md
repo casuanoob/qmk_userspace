@@ -2,12 +2,12 @@
 
 ## Layout for [BastardKB](https://bastardkb.com) boards (and other 3x5+2)
 
-The layout has coverage of near 100% of all the keys present on a standard 100%
+The layout has near 100% coverage of all the keys present on a standard 100%
 ANSI keyboard in the span of 6 layers and 4 thumb keys - the main exceptions
 being `AltGr`, `RCtrl`, `RGui` - without using Layer Taps or Mod Taps except on
 the `NumPad` Layer. This is done by using Tri Layers and thumb combos.
 
-The base layer is [Aptmak](https://github.com/Apsu/aptmak), with `V, `Q`, and
+The base layer is [Aptmak](https://github.com/Apsu/aptmak), with `V`, `Q`, and
 `Z`, on combos as an adaptation to allow support on 30 key (23332) layouts like
 [Hummingbird](https://github.com/PJE66/hummingbird),
 [Batreeq](https://github.com/AlaaSaadAbdo/battoota#batreeq),
