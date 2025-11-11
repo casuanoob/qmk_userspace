@@ -1,59 +1,74 @@
-# QMK Userspace
+# casuanoob's userspace
 
-This is a template repository which allows for an external set of QMK keymaps to be defined and compiled. This is useful for users who want to maintain their own keymaps without having to fork the main QMK repository.
+## Layout for [BastardKB](https://bastardkb.com) boards (and other 3x5+2)
 
-## Howto configure your build targets
+The layout has coverage of near 100% of all the keys present on a standard 100%
+ANSI keyboard in the span of 6 layers and 4 thumb keys - the main exceptions
+being `AltGr`, `RCtrl`, `RGui` - without using Layer Taps or Mod Taps except on
+the `NumPad` Layer. This is done by using Tri Layers and thumb combos.
 
-1. Run the normal `qmk setup` procedure if you haven't already done so -- see [QMK Docs](https://docs.qmk.fm/#/newbs) for details.
-1. Fork this repository
-1. Clone your fork to your local machine
-1. Enable userspace in QMK config using `qmk config user.overlay_dir="$(realpath qmk_userspace)"`
-1. Add a new keymap for your board using `qmk new-keymap`
-    * This will create a new keymap in the `keyboards` directory, in the same location that would normally be used in the main QMK repository. For example, if you wanted to add a keymap for the Planck, it will be created in `keyboards/planck/keymaps/<your keymap name>`
-    * You can also create a new keymap using `qmk new-keymap -kb <your_keyboard> -km <your_keymap>`
-    * Alternatively, add your keymap manually by placing it in the location specified above.
-    * `layouts/<layout name>/<your keymap name>/keymap.*` is also supported if you prefer the layout system
-1. Add your keymap(s) to the build by running `qmk userspace-add -kb <your_keyboard> -km <your_keymap>`
-    * This will automatically update your `qmk.json` file
-    * Corresponding `qmk userspace-remove -kb <your_keyboard> -km <your_keymap>` will delete it
-    * Listing the build targets can be done with `qmk userspace-list`
-1. Commit your changes
+The base layer is [Aptmak](https://github.com/Apsu/aptmak), with `V, `Q`, and
+`Z`, on combos as an adaptation to allow support on 30 key (23332) layouts like
+[Hummingbird](https://github.com/PJE66/hummingbird),
+[Batreeq](https://github.com/AlaaSaadAbdo/battoota#batreeq),
+[Rommana](https://github.com/AlaaSaadAbdo/Rommana), or
+[Luna](https://github.com/mindhatch/keyboards#%E3%83%AB%E3%83%8A-luna), with
+minimal modifications.
 
-## Howto build with GitHub
+### Features:
 
-1. In the GitHub Actions tab, enable workflows
-1. Push your changes above to your forked GitHub repository
-1. Look at the GitHub Actions for a new actions run
-1. Wait for the actions run to complete
-1. Inspect the Releases tab on your repository for the latest firmware build
+#### [Callum's custom oneshot mods](https://github.com/qmk/qmk_firmware/tree/user-keymaps-still-present/users/callum#oneshot-modifiers)
+- Chainable, timerless oneshot mods, that can be cleared by tapping the layer
+keys.
+> [!NOTE]
+> ##### From Callum's README: <br/>
+> The home row modifiers can either be held and used as normal, or if no other
+keys are pressed while a modifier is down, the modifier will be queued and
+applied to the next non-modifier keypress. For example to type `shift-ctrl-t`,
+type `sym-n-a` (or `nav-h-t`), release, then hit `t`.<br />
+> You can and should hit chords as fast as you like because there are no timers
+involved.
 
-## Howto build locally
+Possumvibes' [N-shot mods implementation](https://codeberg.org/possumvibes/qmk_userspace/src/branch/possumdev/users/possumvibes#n-shot-mods) 
+solves the issue of shifting extra characters when rolling which is present in 
+the base Callum implementation. It also adds additional configuration options 
+for the modifier key behaviour.
 
-1. Run the normal `qmk setup` procedure if you haven't already done so -- see [QMK Docs](https://docs.qmk.fm/#/newbs) for details.
-1. Fork this repository
-1. Clone your fork to your local machine
-1. `cd` into this repository's clone directory
-1. Set global userspace path: `qmk config user.overlay_dir="$(realpath .)"` -- you MUST be located in the cloned userspace location for this to work correctly
-    * This will be automatically detected if you've `cd`ed into your userspace repository, but the above makes your userspace available regardless of your shell location.
-1. Compile normally: `qmk compile -kb your_keyboard -km your_keymap` or `make your_keyboard:your_keymap`
+#### [Repeat key](https://docs.qmk.fm/features/repeat_key) 
+- Repeats the last pressed keycode, also supports repeating mod+keycode
+shortcuts.
+The intent of a Repeat key is to reduce same-finger use in double tapping words
+where there are doubled letters, to preserve typing flow by turning some SFBs
+into rolls instead.
+In practice the upper pinky key is not a great position for this intent, and I
+mainly use the repeat key for repeating `mod + key` bindings.
 
-Alternatively, if you configured your build targets above, you can use `qmk userspace-compile` to build all of your userspace targets at once.
+#### [Combos](https://docs.qmk.fm/features/combo)
+- Shift keys in regular typing are accessed by ring + middle homerow
+chord/combo instead of mod-taps as the latency from `COMBO_TERM` can be very
+short (<15ms) in comparison to `TAPPING_TERM`, and combos don't block host-side
+auto repeating in the same way mod-taps do.
+- The F keys and NumPad layers are accessed by chording the home and secondary 
+thumb key. Thumb combos like this are the most dependent on keycap geometry and 
+thumb cluster arrangement for comfort.
+- My usage of combos mostly revolves around getting more convenient access to 
+some keys which don't have high enough priority to justify mapping to "better" 
+positions on non-base layers. Another benefit is providing one-hand access to 
+keycodes that would otherwise be on a layer, without needing to involve the 
+thumbs.
 
-## Extra info
 
-If you wish to point GitHub actions to a different repository, a different branch, or even a different keymap name, you can modify `.github/workflows/build_binaries.yml` to suit your needs.
+### Influences:
+- [Drashna's Userpace](https://github.com/drashna/qmk_userspace/blob/custom_drashna/readme.md)
+- Manna-Harbour's [Miryoku](https://github.com/manna-harbour/miryoku)
+- Steve P's [Seniply layout](https://stevep99.github.io/seniply/) 
+- Jonas Hietala's [T-34 layout](https://www.jonashietala.se/series/t-34/)
 
-To override the `build` job, you can change the following parameters to use a different QMK repository or branch:
-```
-    with:
-      qmk_repo: qmk/qmk_firmware
-      qmk_ref: master
-```
+This started out as a straight up copy of
+[@delay's](https://github.com/0xcharly/qmk_firmware/tree/users-delay/users/delay)
+userspace keymap, especially in regards to the layout wrapper implementation 
+and tri-layer arrangement, although it's since diverged a lot.
 
-If you wish to manually manage `qmk_firmware` using git within the userspace repository, you can add `qmk_firmware` as a submodule in the userspace directory instead. GitHub Actions will automatically use the submodule at the pinned revision if it exists, otherwise it will use the default latest revision of `qmk_firmware` from the main repository.
+### Keymap Layout (generated with Caksoylar's [keymap-drawer](https://github.com/caksoylar/keymap-drawer))
 
-This can also be used to control which fork is used, though only upstream `qmk_firmware` will have support for external userspace until other manufacturers update their forks.
-
-1. (First time only) `git submodule add https://github.com/qmk/qmk_firmware.git`
-1. (To update) `git submodule update --init --recursive`
-1. Commit your changes to your userspace repository
+![Keymap Layout (generated with Caksoylar's keymap-drawer)](./users/casuanoob/assets/split34_keymap_qmk.svg)
